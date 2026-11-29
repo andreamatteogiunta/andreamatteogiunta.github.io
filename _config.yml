@@ -23,7 +23,7 @@ repository               : "andreamatteogiunta/andreamatteogiunta.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "foto-profilo-10.jpg"
+  avatar           : "foto_profilo-10.jpg"
   name             : "Andrea Matteo Giunta"
   pronouns         : # example: "she/her"  
   bio              : "PhD student in Economics and Finance"
