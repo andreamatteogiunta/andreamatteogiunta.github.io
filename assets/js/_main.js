@@ -164,9 +164,12 @@ $(document).ready(function () {
   $('#theme-toggle').on('click', toggleTheme);
 
   // Enable the sticky footer
+  // (the footer is only rendered on the homepage)
   var bumpIt = function () {
     $("body").css("padding-bottom", "0");
-    $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
+    if ($(".page__footer").length) {
+      $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
+    }
   }
   $(window).resize(function () {
     didResize = true;

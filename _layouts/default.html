@@ -11,19 +11,27 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.classes %} class="{{ page.classes }}"{% endif %}>
+  {% comment %}The site footer is rendered on the homepage only.{% endcomment %}
+  {% assign show_site_footer = false %}
+  {% if page.url == "/" or page.url == "/index.html" %}{% assign show_site_footer = true %}{% endif %}
+  {% capture body_classes %}{{ page.classes }}{% if show_site_footer %} has-page-footer{% endif %}{% endcapture %}
+  {% assign body_classes = body_classes | strip %}
+
+  <body{% if body_classes != "" %} class="{{ body_classes }}"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
     {{ content }}
 
+    {% if show_site_footer %}
     <div class="page__footer">
       <footer>
         {% include footer/custom.html %}
         {% include footer.html %}
       </footer>
     </div>
+    {% endif %}
 
     {% include scripts.html %}
 

@@ -61,7 +61,14 @@ function updateNav() {
   // update masthead height and the body/sidebar top padding
   var mastheadHeight = $('.masthead').height();
   $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
+  // The sidebar only needs its own masthead offset when it is laid out as the
+  // left-hand column (sticky from the $large breakpoint, fixed from
+  // $sidebar-screen-min-width). Below $large it is position: static, sitting in
+  // the normal flow above the content and already pushed down by the body
+  // padding, so a second offset would double the gap.
+  // (The template used to test the mobile "Follow" button here, which this
+  // site no longer renders.)
+  if ($(".sidebar").css("position") === "static") {
     $(".sidebar").css("padding-top", "");
   } else {
     $(".sidebar").css("padding-top", mastheadHeight + "px");
