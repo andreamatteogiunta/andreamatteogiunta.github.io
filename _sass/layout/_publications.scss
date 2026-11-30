@@ -1,0 +1,109 @@
+/* ==========================================================================
+   PUBLICATIONS (compact list + section index)
+   ========================================================================== */
+
+.pub-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.5em 0 1.5em;
+  font-size: $type-size-6;
+
+  a {
+    padding: 0.35em 0.9em;
+    color: var(--global-text-color);
+    text-decoration: none !important;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+
+    &:hover {
+      background: var(--global-border-color);
+    }
+  }
+}
+
+.pub-index__count {
+  margin-left: 0.3em;
+  color: var(--global-text-color-light);
+}
+
+.pub-section {
+  margin-bottom: 1.75em;
+}
+
+.pub-section__title {
+  scroll-margin-top: 4em;         // keep the heading clear of the masthead when jumping
+  margin: 0 0 0.6em;
+  padding-bottom: 0.3em;
+  font-size: $type-size-4;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  margin: 0 0 0.9em;
+  padding: 0;
+  font-size: $type-size-5;
+  line-height: 1.45;
+
+  a {
+    text-decoration: none !important;
+
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+}
+
+.pub__title {
+  font-weight: 600;
+}
+
+.pub__authors {
+  color: var(--global-text-color-light);
+}
+
+.pub__meta {
+  display: block;
+  font-size: 0.9em;
+  color: var(--global-text-color-light);
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15em 0.9em;
+  margin-top: 0.15em;
+  font-size: $type-size-6;
+
+  > a,
+  summary {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+.pub__abstract {
+  summary {
+    cursor: pointer;
+    color: var(--global-link-color);
+  }
+
+  &[open] {
+    flex-basis: 100%;
+
+    div {
+      margin: 0.4em 0 0.2em;
+      padding-left: 0.8em;
+      font-size: 1.15em;
+      color: var(--global-text-color);
+      border-left: 2px solid var(--global-border-color);
+    }
+  }
+}

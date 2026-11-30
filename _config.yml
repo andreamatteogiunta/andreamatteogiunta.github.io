@@ -23,7 +23,7 @@ repository               : "andreamatteogiunta/andreamatteogiunta.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "foto_profilo-10.jpg"
+  avatar           : "profile.jpg"
   name             : "Andrea Matteo Giunta"
   pronouns         : # example: "she/her"  
   bio              : "PhD student in Economics and Finance"
@@ -83,13 +83,17 @@ author:
   zhihu            : # Username
 
 # Publication Category - The following the list of publication categories and their headings
-publication_category:
+publication_category:   # display order on the Publications page and CV
+  working_papers:
+    title: 'Working Papers'
+  work_in_progress:
+    title: 'Work in Progress'
+  publications:
+    title: 'Publications'
   books:
-    title: 'Books'
-  manuscripts:
-    title: 'Journal Articles'    
-  conferences:
-    title: 'Conference Papers'
+    title: 'Books & Book Chapters'
+  policy:
+    title: 'Policy & Other Writings'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews

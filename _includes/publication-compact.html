@@ -1,0 +1,39 @@
+{% comment %}
+  Compact publication entry.
+  Front matter used (all optional except title):
+    coauthors  - "L. Cappellari, M. Rossi"         -> "with L. Cappellari, M. Rossi"
+    venue      - journal / outlet name               (shown in italics)
+    status     - e.g. "Revise & Resubmit, Journal of Labor Economics"
+    link / paperurl / slidesurl / bibtexurl / codeurl
+    excerpt    - abstract, shown in a collapsible "Abstract" toggle
+  Include parameters:
+    abstract=false  -> hide the abstract toggle (used on the CV)
+{% endcomment %}
+{% include base_path %}
+{% assign pub_href = post.link | default: post.paperurl %}
+{% capture pub_title %}{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endcapture %}
+<li class="pub">
+  <span class="pub__title">{% if pub_href %}<a href="{{ pub_href }}">{{ pub_title }}</a>{% else %}{{ pub_title }}{% endif %}</span>{% if post.coauthors %}<span class="pub__authors"> (with {{ post.coauthors }})</span>{% endif %}
+  {%- assign show_year = true -%}
+  {%- if post.category == 'working_papers' or post.category == 'work_in_progress' -%}{%- assign show_year = false -%}{%- endif -%}
+  {%- capture pub_meta -%}
+    {%- if post.venue -%}<i>{{ post.venue }}</i>{%- endif -%}
+    {%- if show_year and post.date -%}{%- if post.venue -%}, {% endif -%}{{ post.date | date: "%Y" }}{%- endif -%}
+  {%- endcapture -%}
+  {%- assign pub_meta = pub_meta | strip -%}
+  {%- if pub_meta != "" or post.status -%}
+  <span class="pub__meta">{{ pub_meta }}{% if post.status %}{% if pub_meta != "" %} · {% endif %}{{ post.status }}{% endif %}</span>
+  {% endif %}
+  {%- assign has_links = false -%}
+  {%- if post.paperurl or post.slidesurl or post.bibtexurl or post.codeurl -%}{%- assign has_links = true -%}{%- endif -%}
+  {%- if include.abstract != false and post.excerpt -%}{%- assign show_abs = true -%}{%- else -%}{%- assign show_abs = false -%}{%- endif -%}
+  {% if has_links or show_abs %}
+  <div class="pub__links">
+    {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
+    {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Slides</a>{% endif %}
+    {% if post.codeurl %}<a href="{{ post.codeurl }}">Code</a>{% endif %}
+    {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
+    {% if show_abs %}<details class="pub__abstract"><summary>Abstract</summary><div>{{ post.excerpt | markdownify | strip_html }}</div></details>{% endif %}
+  </div>
+  {% endif %}
+</li>

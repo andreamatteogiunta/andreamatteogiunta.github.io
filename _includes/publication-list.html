@@ -1,0 +1,34 @@
+{% comment %}
+  Publications grouped by `publication_category` (order from _config.yml).
+  Parameters:
+    index=true      -> show a navigation index above the sections
+    abstract=false  -> hide abstract toggles
+    heading=h2|h3   -> heading level for category titles (default h2)
+{% endcomment %}
+{% assign heading = include.heading | default: "h2" %}
+{% assign pubs_all = site.publications | sort: "date" | reverse %}
+
+{% if include.index %}
+<nav class="pub-index" aria-label="Publication sections">
+  {% for category in site.publication_category %}
+    {% assign items = pubs_all | where: "category", category[0] %}
+    {% if items.size > 0 %}
+      <a href="#{{ category[1].title | slugify }}">{{ category[1].title }} <span class="pub-index__count">{{ items.size }}</span></a>
+    {% endif %}
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% for category in site.publication_category %}
+  {% assign items = pubs_all | where: "category", category[0] %}
+  {% if items.size > 0 %}
+  <section class="pub-section">
+    <{{ heading }} id="{{ category[1].title | slugify }}" class="pub-section__title">{{ category[1].title }}</{{ heading }}>
+    <ul class="pub-list">
+      {% for post in items %}
+        {% include publication-compact.html abstract=include.abstract %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endfor %}

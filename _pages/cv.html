@@ -1,0 +1,71 @@
+---
+layout: archive
+title: "CV"
+permalink: /cv/
+author_profile: true
+classes: cv-page
+cv_fonts: true
+redirect_from:
+  - /resume
+---
+{% include base_path %}
+{% assign cv = site.data.cv %}
+{% assign teaching = site.teaching | sort: "date" | reverse %}
+
+<div class="cv-actions">
+  <a class="btn btn--inverse cv-download" href="{{ base_path }}/files/cv.pdf" download="Giunta_CV.pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download PDF</a>
+</div>
+
+<article class="cv">
+  <header class="cv-header">
+    <h2 class="cv-header__name">{{ site.author.name }}</h2>
+    {% if cv.subtitle %}<p class="cv-header__subtitle">{{ cv.subtitle }}</p>{% endif %}
+    <p class="cv-header__contact">
+      {% if site.author.location %}<span>{{ site.author.location }}</span>{% endif %}
+      {% if site.author.email %}<span><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></span>{% endif %}
+      <span><a href="{{ site.url }}">{{ site.url | remove: "https://" | remove: "http://" }}</a></span>
+      {% if site.author.github %}<span class="cv-header__screen-only"><a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a></span>{% endif %}
+    </p>
+  </header>
+
+  {% if cv.research_fields %}
+  <section class="cv-section">
+    <h3 class="cv-section__title">Research Fields</h3>
+    <p class="cv-text">{{ cv.research_fields }}</p>
+  </section>
+  {% endif %}
+
+  <section class="cv-section">
+    <h3 class="cv-section__title">Education</h3>
+    {% for e in cv.education %}
+      {% include cv/entry.html institution=e.institution location=e.location title=e.title dates=e.dates bullets=e.bullets %}
+    {% endfor %}
+  </section>
+
+  <section class="cv-section">
+    <h3 class="cv-section__title">Research Experience</h3>
+    {% for e in cv.experience %}
+      {% include cv/entry.html institution=e.institution location=e.location title=e.title dates=e.dates bullets=e.bullets %}
+    {% endfor %}
+  </section>
+
+  {% if site.publications.size > 0 %}
+  <section class="cv-section cv-section--pubs">
+    <h3 class="cv-section__title">Research &amp; Publications</h3>
+    {% include publication-list.html heading="h4" abstract=false %}
+  </section>
+  {% endif %}
+
+  {% if teaching.size > 0 %}
+  <section class="cv-section">
+    <h3 class="cv-section__title">Teaching</h3>
+    {% for t in teaching %}
+      {% capture t_title %}{{ t.type }}, <em>{{ t.title }}</em>{% endcapture %}
+      {% if t.term %}{% assign t_dates = t.term %}{% else %}{% assign t_dates = t.date | date: "%Y" %}{% endif %}
+      {% include cv/entry.html institution=t.venue location=t.location title=t_title dates=t_dates %}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <p class="cv-updated">Last updated: {{ site.time | date: "%B %Y" }}</p>
+</article>

@@ -1,0 +1,45 @@
+# Content of the CV page (/cv/) and of the generated PDF (/files/cv.pdf).
+# Publications and Teaching are pulled automatically from the
+# _publications and _teaching collections.
+#
+# Each entry: institution, location, title, dates, bullets (optional list).
+
+subtitle: "Ph.D. Student in Economics and Finance, Università Cattolica del Sacro Cuore"
+
+research_fields: "Labor Economics; Inequality; Economics of Education; Applied Microeconomics; Development Economics"
+
+education:
+  - institution: "Università Cattolica del Sacro Cuore"
+    location: "Milan, Italy"
+    title: "Ph.D. in Economics and Finance"
+    dates: "Expected 2030"
+  - institution: "Università Cattolica del Sacro Cuore"
+    location: "Milan, Italy"
+    title: "M.Sc. in Economics"
+    dates: "2023"
+    bullets:
+      - "Exchange semester at the University of California, Berkeley"
+  - institution: "Università degli Studi di Firenze"
+    location: "Florence, Italy"
+    title: "B.Sc. in Business Administration"
+    dates: "2021"
+
+experience:
+  - institution: "Università Cattolica del Sacro Cuore"
+    location: "Milan, Italy"
+    title: "Research Assistant, PRIN 2022 – PNRR"
+    dates: "Nov 2025 – Mar 2026"
+    bullets:
+      - "Conducted empirical research on intergenerational educational mobility and wealth inequality across Italian regions"
+      - "Constructed and harmonized datasets for empirical analysis, ensuring consistency across multiple sources"
+      - "Worked with survey data covering 100,000 individuals"
+      - "Co-authored research papers and contributed to policy-oriented outputs"
+  - institution: "Università Cattolica del Sacro Cuore"
+    location: "Milan, Italy"
+    title: "Research Assistant, REFLEX 2020"
+    dates: "Feb 2024 – Nov 2025"
+    bullets:
+      - "Worked with administrative panel data covering over 2.4 million individuals (37+ million observations) and integrated multiple data sources"
+      - "Constructed a multidimensional social exclusion index at the household level"
+      - "Developed econometric models, including pooled cross-sectional and panel-based logistic models with cohort and time dynamics, to analyze persistence in education and labor market outcomes"
+      - "Estimated nonlinear and probabilistic models, identifying a U-shaped pattern for low-wage persistence"

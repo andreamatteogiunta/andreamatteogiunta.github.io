@@ -1,0 +1,17 @@
+<div class="cv-entry">
+  <div class="cv-entry__row cv-entry__row--head">
+    <span class="cv-entry__institution">{{ include.institution }}</span>
+    {% if include.location %}<span class="cv-entry__location">{{ include.location }}</span>{% endif %}
+  </div>
+  {% if include.title or include.dates %}
+  <div class="cv-entry__row">
+    <span class="cv-entry__title">{{ include.title }}</span>
+    {% if include.dates %}<span class="cv-entry__dates">{{ include.dates }}</span>{% endif %}
+  </div>
+  {% endif %}
+  {% if include.bullets and include.bullets.size > 0 %}
+  <ul class="cv-entry__bullets">
+    {% for b in include.bullets %}<li>{{ b | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>

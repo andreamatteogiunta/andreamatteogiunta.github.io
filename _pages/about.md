@@ -2,6 +2,7 @@
 permalink: /
 title: "About me"
 author_profile: true
+classes: home
 redirect_from: 
   - /about/
   - /about.html

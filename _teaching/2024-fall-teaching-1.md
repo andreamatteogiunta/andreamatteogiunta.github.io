@@ -6,6 +6,7 @@ permalink: /teaching/2024-fall-teaching-1
 venue: "Università Cattolica del Sacro Cuore"
 date: 2024-09-01
 location: "Milan, Italy"
+term: "Fall 2024"
 ---
 
 Stata lecturer for the Labor Economics course at Università Cattolica del Sacro Cuore during the Fall 2024 semester.
