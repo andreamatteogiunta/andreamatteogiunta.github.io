@@ -1,7 +1,7 @@
 ---
 title: "Perché occorre più mobilità intergenerazionale"
 collection: publications
-category: policy
+category: publications
 coauthors: "L. Cappellari"
 permalink: /publication/2026-06-01-mobilita-intergenerazionale
 excerpt: 'How much does the family you are born into shape your economic destiny? An essay on why Italy needs more intergenerational mobility.'

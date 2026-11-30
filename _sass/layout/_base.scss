@@ -16,9 +16,13 @@ body {
 
   margin: 0;
   padding: $masthead-height 0 0;
-  padding-bottom: 9em;
   font-family: $global-font-family;
   line-height: 1.5;
+
+  /* room for the site footer, which is rendered on the homepage only */
+  &.has-page-footer {
+    padding-bottom: 9em;
+  }
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
