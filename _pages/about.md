@@ -17,4 +17,4 @@ I am a PhD student in Economics and Finance at [Università Cattolica del Sacro 
 
 My research interests include labour economics, with a particular focus on low-pay dynamics, inequality, intergenerational mobility, and the economics of education. I am also increasingly interested in development economics and the dynamics of wealth and wealth inequality.
 
-I hold a M.Sc. in Economics from Università Cattolica del Sacro Cuore, complemented by a semester at [UC Berkeley](https://www.berkeley.edu/), and an BBA from Università degli [Studi di Firenze](https://www.unifi.it/it).
+I hold a M.Sc. in Economics from Università Cattolica del Sacro Cuore, complemented by a semester at [UC Berkeley](https://www.berkeley.edu/), and a B.Sc. in Business Administration from [Università degli Studi di Firenze](https://www.unifi.it/it).
