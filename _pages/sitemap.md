@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Sitemap"
+description: "Index of all pages on the academic website of Andrea Matteo Giunta."
 permalink: /sitemap/
 author_profile: true
 ---

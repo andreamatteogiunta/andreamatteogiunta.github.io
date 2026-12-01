@@ -309,6 +309,18 @@
     white-space: nowrap;
   }
 
+  // Text-only entries (location, affiliation) wrap instead of being clipped, with a
+  // hanging indent so a second line aligns with the text rather than the icon.
+  li.author__desktop {
+    white-space: normal;
+    padding-left: 1.78em;
+    text-indent: -1.78em;
+
+    i {
+      text-indent: 0;
+    }
+  }
+
   a {
     display: block;
     margin-bottom: 5px;

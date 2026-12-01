@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Andrea Matteo Giunta"
 title_separator          : "-"
 name                     : &name "Andrea Matteo Giunta"
-description              : &description "PhD student in Economics"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Andrea Matteo Giunta – PhD student in Economics and Finance at Università Cattolica del Sacro Cuore, researching inequality, labour economics, education and social mobility." # Default meta description; pages can override it with `description:` in their front matter
 url                      : https://andreamatteogiunta.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -28,17 +28,30 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "PhD student in Economics and Finance"
   location         : "Milan, Italy"
-  employer         : "UCSC"
+  employer         : "Università Cattolica del Sacro Cuore"
   uri              : # URL
   email            : "andreamatteo.giunta@unicatt.it" 
+
+  # Structured data (JSON-LD, see _includes/seo.html). These fields are not displayed on the page.
+  alternate_name   : "Andrea Giunta"
+  given_name       : "Andrea Matteo"
+  family_name      : "Giunta"
+  job_title        : "PhD Student in Economics and Finance"
+  affiliation_url  : "https://www.unicatt.it/"   # affiliation name is taken from `employer`
+  alumni_of:
+    - name: "Università Cattolica del Sacro Cuore"
+      url : "https://www.unicatt.it/"
+    - name: "Università degli Studi di Firenze"
+      url : "https://www.unifi.it/"
+  knows_about      : ["Labour economics", "Low-pay dynamics", "Inequality", "Intergenerational mobility", "Economics of education", "Development economics", "Wealth inequality"]
 
   # Academic websites
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
-  scholar    : #
+  googlescholar    : "https://scholar.google.com/citations?hl=it&user=OzA1RgIAAAAJ"
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : #
+  orcid            : "https://orcid.org/0009-0008-9470-5605"
   semantic         : # URL
   ssrn             : # URL
   pubmed           : #
@@ -62,7 +75,7 @@ author:
   flickr           : # Username
   foursquare       : # Username
   goodreads        : # Username
-  _plus      : # Username
+  google_plus      : # Username
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
@@ -99,7 +112,7 @@ future                   : true
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
 talkmap_link             : false      #change to true to add link to talkmap on talks page
 comments:
-  provider               : # false (default), "disqus", "discourse", "facebook", "-plus", "staticman", "custom"
+  provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
     shortname            :
   discourse:
@@ -130,8 +143,8 @@ atom_feed:
 
 
 # SEO Related
-google_site_verification : 
-bing_site_verification   :
+google_site_verification : "J0_OxvP5jHaNsnNlMiwfWSfYaZ_V_vScAPpglgBil8I" # token only, the <meta> tag is generated in _includes/seo.html
+bing_site_verification   : # Optional: content value of Bing's msvalidate.01 meta tag (not needed if you import the site from Google Search Console)
 alexa_site_verification  :
 yandex_site_verification :
 
@@ -143,8 +156,8 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : og-image.png   # Social media default site image (lives in /images/)
-og_description           :  # Social media default site image description
+og_image                 : og-profile.png # Social media default site image (lives in /images/); regenerate with scripts/make-profile-og-image.py
+og_image_alt             : "Andrea Matteo Giunta – PhD Student in Economics and Finance, Università Cattolica del Sacro Cuore"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -192,6 +205,41 @@ exclude:
   - README
   - tmp
   - vendor
+  # Academic Pages demo content that is not part of this site. The files stay in the
+  # repository for reference but are not published, so search engines do not index
+  # sample posts, talks, portfolio items or placeholder PDFs under this site's name.
+  - _posts
+  - _portfolio
+  - _talks
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  - files/bibtex1.bib
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
+  - markdown_generator
+  - scripts
+  - AGENTS.md
+  - README.md
+  - docker-compose.yaml
+  - _config_docker.yml
 keep_files:
   - .git
   - .svn

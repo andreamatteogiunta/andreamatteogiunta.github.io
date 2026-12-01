@@ -1,0 +1,76 @@
+{% comment %}
+  Schema.org structured data (JSON-LD) describing the site owner.
+
+  - Every page: a WebSite node and a Person node (the author in _config.yml).
+  - Homepage only: a ProfilePage node whose mainEntity is the Person.
+  All values come from _config.yml (site.* and site.author.*); nothing is hard-coded here.
+  `sameAs` is built from the profile links shown in the sidebar, so the structured data
+  always matches the visible profile.
+
+  Parameters: seo_url, canonical_url, is_home
+{% endcomment %}
+{% include base_path %}
+{% assign a = site.author %}
+{% assign site_root = include.seo_url | append: "/" %}
+{% assign person_id = site_root | append: "#person" %}
+{% assign website_id = site_root | append: "#website" %}
+
+{% capture same_as %}{% if a.orcid %},{{ a.orcid | jsonify }}{% endif %}{% if a.googlescholar %},{{ a.googlescholar | jsonify }}{% endif %}{% if a.researchgate %},{{ a.researchgate | jsonify }}{% endif %}{% if a.semantic %},{{ a.semantic | jsonify }}{% endif %}{% if a.ssrn %},{{ a.ssrn | jsonify }}{% endif %}{% if a.scopus %},{{ a.scopus | jsonify }}{% endif %}{% if a.linkedin %},{{ "https://www.linkedin.com/in/" | append: a.linkedin | jsonify }}{% endif %}{% if a.github %},{{ "https://github.com/" | append: a.github | jsonify }}{% endif %}{% if a.bluesky %},{{ "https://bsky.app/profile/" | append: a.bluesky | jsonify }}{% endif %}{% if a.twitter %},{{ "https://twitter.com/" | append: a.twitter | jsonify }}{% endif %}{% if a.mastodon %},{{ a.mastodon | jsonify }}{% endif %}{% endcapture %}
+{% assign same_as = same_as | strip | remove_first: "," %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site_root | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": {{ site.locale | default: "en" | jsonify }},
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ a.name | default: site.name | jsonify }},
+      {% if a.alternate_name %}"alternateName": {{ a.alternate_name | jsonify }},{% endif %}
+      {% if a.given_name %}"givenName": {{ a.given_name | jsonify }},{% endif %}
+      {% if a.family_name %}"familyName": {{ a.family_name | jsonify }},{% endif %}
+      "url": {{ site_root | jsonify }},
+      {% if a.avatar %}"image": {% if a.avatar contains "://" %}{{ a.avatar | jsonify }}{% else %}{{ a.avatar | prepend: "/images/" | prepend: base_path | jsonify }}{% endif %},{% endif %}
+      {% if a.job_title %}"jobTitle": {{ a.job_title | jsonify }},{% endif %}
+      {% if a.employer %}"affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": {{ a.employer | jsonify }}{% if a.affiliation_url %},
+        "url": {{ a.affiliation_url | jsonify }}{% endif %}
+      },{% endif %}
+      {% if a.alumni_of %}"alumniOf": [{% for s in a.alumni_of %}
+        { "@type": "CollegeOrUniversity", "name": {{ s.name | jsonify }}{% if s.url %}, "url": {{ s.url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],{% endif %}
+      {% if a.knows_about %}"knowsAbout": {{ a.knows_about | jsonify }},{% endif %}
+      {% if a.location %}"workLocation": { "@type": "Place", "name": {{ a.location | jsonify }} },{% endif %}
+      {% if a.email %}"email": {{ "mailto:" | append: a.email | jsonify }},{% endif %}
+      {% if a.orcid %}"identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": {{ a.orcid | split: "/" | last | jsonify }},
+        "url": {{ a.orcid | jsonify }}
+      },{% endif %}
+      "sameAs": [{{ same_as }}]
+    }{% if include.is_home %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ include.canonical_url | append: "#profilepage" | jsonify }},
+      "url": {{ include.canonical_url | jsonify }},
+      "name": {{ page.seo_title | default: site.title | jsonify }},
+      "description": {{ page.description | default: site.description | strip_html | strip_newlines | jsonify }},
+      "inLanguage": {{ site.locale | default: "en" | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": { "@id": {{ person_id | jsonify }} }
+    }{% endif %}
+  ]
+}
+</script>
